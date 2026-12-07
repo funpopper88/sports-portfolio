@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jess Hall | Sports Portfolio</title>
+  <meta name="description" content="Sports portfolio: PR, social media, content, and sports business work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">JH</span><span class="brand-name">Jess Hall <em>Sports</em></span></a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <nav class="nav">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>PR</span><span>Social Media</span><span>Content Creation</span><span>Sports Management</span><span>Sports Business</span><span>Athlete</span>
+      <span>PR</span><span>Social Media</span><span>Content Creation</span><span>Sports Management</span><span>Sports Business</span><span>Athlete</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-intro">
+        <p class="kicker">Sports Portfolio</p>
+        <h1>Telling the story <span>behind the game.</span></h1>
+        <p class="hero-sub">Jess Hall: athlete, content creator, and PR & sports business student. <!-- EDIT: your one-liner --></p>
+        <div class="scoreboard" id="scoreboard"></div>
+      </div>
+      <div class="top-stories" id="top-stories"></div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>All Work</h2>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div class="grid" id="work-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section section-alt">
+      <div class="container about">
+        <div>
+          <h2>About</h2>
+          <!-- EDIT: your bio -->
+          <p class="lede">I'm a student working across every side of sports: on the field, behind the camera, and in the front office.</p>
+          <p>Write two or three sentences here about your background, what you study, and the kind of role you're aiming for in the sports industry.</p>
+
+          <h3>Experience</h3>
+          <!-- EDIT: add / remove <li> entries -->
+          <ol class="timeline">
+            <li><span class="when">2026 – Present</span><strong>Social Media Intern</strong><span class="where">Organization Name</span></li>
+            <li><span class="when">2025 – 2026</span><strong>Student Athlete</strong><span class="where">School / Team · Position</span></li>
+            <li><span class="when">2025</span><strong>Communications Assistant</strong><span class="where">Athletic Department</span></li>
+          </ol>
+        </div>
+        <aside class="facts-card">
+          <h3>Quick Facts</h3>
+          <!-- EDIT -->
+          <dl>
+            <div><dt>School</dt><dd>University Name</dd></div>
+            <div><dt>Major</dt><dd>Your Major</dd></div>
+            <div><dt>Class of</dt><dd>20XX</dd></div>
+            <div><dt>Sport</dt><dd>Your Sport</dd></div>
+          </dl>
+          <h3>Skills & Tools</h3>
+          <ul class="tags">
+            <li>Press Releases</li><li>Media Relations</li><li>Social Strategy</li><li>Video Editing</li>
+            <li>Photography</li><li>Event Management</li><li>Adobe CC</li><li>Canva</li><li>Excel</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT + RÉSUMÉ -->
+    <section id="contact" class="section contact">
+      <div class="container contact-inner">
+        <!-- Put your headshot at assets/headshot.jpg -->
+        <img class="headshot" src="assets/headshot.jpg" alt="Headshot of Jess Hall"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'headshot headshot-empty',textContent:'Add assets/headshot.jpg'}))">
+        <div>
+          <p class="kicker">Let's work together</p>
+          <h2>Get in touch</h2>
+          <p>Open to internships and roles in sports PR, social media, and sports business.</p>
+          <div class="contact-actions">
+            <!-- Put your résumé at assets/resume.pdf -->
+            <a class="btn" href="assets/resume.pdf" download>Download Résumé</a>
+            <a class="btn btn-ghost" href="assets/resume.pdf" target="_blank" rel="noopener">View Résumé ↗</a>
+          </div>
+          <ul class="socials">
+            <!-- EDIT: your links -->
+            <li><a href="mailto:you@example.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://x.com/" target="_blank" rel="noopener">X</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> Jess Hall · Sports Portfolio</div>
+  </footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
