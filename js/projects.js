@@ -459,7 +459,7 @@ Fall can’t come soon enough in Boulder. #CoachPrime #CUBuffs #DeionSanders #Co
     thumb: "assets/projects/pitt-vt-live-tweets/cover.jpg",
     credit: "Virginia Tech Athletics",
     summary:
-      "A full gameday live-tweet thread written as @HokiesFB, from pregame hype to the final whistle, with the strategy behind every post and the photo I'd pair with it.",
+      "A full gameday live-tweet thread written as @HokiesFB, from pregame hype to the final whistle, with the strategy behind every post.",
     pull: {"text": "Enter Sandman time 🎶🔥 Lane, get LOUD", "by": "@HokiesFB concept post"},
     tools: ["X / Twitter", "Live coverage", "Brand voice"],
     media: [
