@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div><span class="tag">${esc(word)}</span><span class="tag">${esc(p.area)}</span></div>
         <h1 class="pop">${esc(p.title)}</h1>
         <p class="lede">${esc(p.summary)}</p>
+        ${p.club ? `<p class="club-note">Made for ${esc(p.club)}${CLUBS[p.club] ? `, ${esc(CLUBS[p.club])}` : ""}</p>` : ""}
         <dl class="p-facts">
           ${p.role ? `<div><dt>Role</dt><dd>${esc(p.role)}</dd></div>` : ""}
           ${p.class ? `<div><dt>Course</dt><dd>${esc(p.class)}</dd></div>` : ""}

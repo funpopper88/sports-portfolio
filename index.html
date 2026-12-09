@@ -26,8 +26,9 @@
     <section id="work" class="container">
       <div class="work-head">
         <div>
-          <p class="kicker"><b>Jess Hall</b> · Sports Writing, PR &amp; Social</p>
-          <h1>The Work<span class="dot">.</span></h1>
+          <p class="kicker"><b>Jess Hall</b> · Sports Portfolio</p>
+          <h1>Every Seat in the House<span class="dot">.</span></h1>
+          <p class="roles"><span>Athlete</span><span>Equipment Manager</span><span>Sports Journalist</span></p>
         </div>
         <div class="filters" id="filters"></div>
       </div>
@@ -40,7 +41,6 @@
 
       <div class="about-grid">
         <div class="headshot-wrap reveal">
-          <!-- Put your headshot at assets/headshot.jpg -->
           <img class="headshot" src="assets/headshot.jpg" alt="Headshot of Jess Hall"
                onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'headshot headshot-empty',textContent:'Add your photo at assets/headshot.jpg'}))">
         </div>
@@ -56,9 +56,9 @@
         <dl class="facts reveal">
           <div><dt>School</dt><dd>CU Boulder</dd></div>
           <div><dt>Major</dt><dd>Public Relations</dd></div>
+          <div class="fact-minors"><dt>Minors</dt><dd>Business · Sports Media · Jewish Studies</dd></div>
           <div><dt>Graduating</dt><dd>Spring 2027</dd></div>
           <div><dt>Hometown</dt><dd>Goochland, VA</dd></div>
-          <div><dt>Sport</dt><dd>Cycling</dd></div>
         </dl>
 
         <div class="about-cols">
@@ -66,16 +66,25 @@
             <h3 class="reveal">Experience</h3>
             <!-- EDIT: add / remove <li> entries, and check the dates -->
             <ol class="timeline">
-              <li class="reveal"><span class="when">Mar 2023 – Present</span><div><strong>Student Marketeer</strong><span class="where">Red Bull · CU Boulder &amp; West region</span></div></li>
-              <li class="reveal"><span class="when">Summers 2025 &amp; 2026</span><div><strong>Global Communications &amp; Brand Engagement Intern</strong><span class="where">Markel</span></div></li>
+              <li class="reveal"><span class="when">Mar 2023 – Present</span><div><strong>Student Marketeer Team Lead</strong><span class="where">Red Bull · Boulder, CO</span></div></li>
+              <li class="reveal"><span class="when">Sept 2024 – Present</span><div><strong>Multimedia Content Producer</strong><span class="where">Sko Buff Sports · CU Boulder</span></div></li>
+              <li class="reveal"><span class="when">Summers 2025 &amp; 2026</span><div><strong>Global Communications &amp; Brand Engagement Intern</strong><span class="where">Markel · Richmond, VA</span></div></li>
+              <li class="reveal"><span class="when">Spring 2022</span><div><strong>Race Commentator</strong><span class="where">Virginia High School Mountain Bike Series</span></div></li>
+              <li class="reveal"><span class="when">2021–22 Season</span><div><strong>Equipment Manager</strong><span class="where">Miller School of Albemarle Boys’ Basketball · state champions</span></div></li>
               <li class="reveal"><span class="when">High school</span><div><strong>Competitive Mountain &amp; Road Cyclist</strong><span class="where">Miller School of Albemarle · Twenty24 women’s Olympic development team</span></div></li>
             </ol>
           </div>
           <div>
             <h3 class="reveal">Skills &amp; Tools</h3>
-            <ul class="tags reveal">
-              <li>Public Relations</li><li>Experiential Marketing</li><li>Social Strategy</li><li>Live Coverage</li>
-              <li>Sports Writing</li><li>AP Style</li><li>Brand Voice</li><li>Graphic Design</li><li>Media Analysis</li>
+            <div class="skill-toggle reveal" role="tablist" aria-label="Skills or software">
+              <button type="button" role="tab" class="active" aria-selected="true" data-skills="skills">Skills</button>
+              <button type="button" role="tab" aria-selected="false" data-skills="software">Software</button>
+            </div>
+            <ul class="tags skill-list" data-list="skills">
+              <li>Public Relations</li><li>Media Relations</li><li>Sports Writing</li><li>Copywriting</li><li>AP Style</li><li>Content Strategy</li><li>Social Strategy</li><li>Live Coverage</li><li>Video Production</li><li>Scriptwriting</li><li>Graphic Design</li><li>Media Analysis</li><li>Brand Voice</li><li>Experiential Marketing</li><li>Event Planning</li><li>Executive Communications</li><li>Stakeholder Communications</li><li>Crisis Management</li><li>Public Speaking</li>
+            </ul>
+            <ul class="tags skill-list" data-list="software" hidden>
+              <li>Adobe Premiere Pro</li><li>Adobe InDesign</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe Audition</li><li>Canva</li><li>Sprout Social</li><li>Signal AI</li><li>Claude Code</li><li>Visual Studio Code</li>
             </ul>
           </div>
         </div>
@@ -93,7 +102,6 @@
           </ul>
         </div>
         <div class="contact-actions">
-          <!-- Put your résumé at assets/resume.pdf -->
           <a class="btn" href="assets/resume.pdf" download>Download Résumé ↓</a>
           <a class="btn btn-ghost" href="assets/resume.pdf" target="_blank" rel="noopener">View ↗</a>
         </div>

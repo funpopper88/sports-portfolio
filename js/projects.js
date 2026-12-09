@@ -9,6 +9,7 @@
   type      one of: "reporting" | "essay" | "analysis" | "pr" | "social" | "graphic" | "video" | "photo"
   area      what side of sports it shows, e.g. "PR" | "Social Media" | "Sports Writing" | "Business" | "Athlete"
   class     optional course name (hidden if left out). "Athletic Media Relations" also puts it in that tab.
+  club      optional organization it was made for, e.g. "Sko Buff Sports" (adds a label and a note; describe it in CLUBS in js/main.js)
   featured  true = moves it to the top of the home page (the first one gets the biggest spread)
   thumb     image path for the tile, e.g. "assets/projects/my-image.jpg" (leave "" for a colored placeholder)
   focus     optional: which part of the photo to keep when it's cropped, e.g. "center top" or "center 20%"
@@ -988,6 +989,54 @@ Post copy: Saquon isn’t much of a talker. Tonight, he felt like the moment was
       {
         kind: "text",
         body: `One way I'd highlight this on social is by pushing a weekly Vote Boost fan favorite post the day after each show. This would spotlight the couple the fans saved even though the judges' scores put them at the bottom. In style with the show's current socials, I'd post a short clip of the couple reacting and thanking their fans for keeping them in the competition. Outlets covering the show could also use it in their recaps, and to highlight the fan bases that are working hard to show up every week.`,
+      },
+    ],
+  },
+  {
+    id: "buffs-bowl-live-show-reader",
+    title: "Live Show Reader: The Buffs Are Bowl Bound",
+    type: "reporting",
+    area: "Broadcast Script",
+    date: "Fall 2024",
+    club: "Sko Buff Sports",
+    role: "Scriptwriter",
+    thumb: "",
+    credit: "",
+    summary: "A reader written for Sko Buff Sports' live show and read on air from the teleprompter: where Colorado football's bowl bid was likely headed, and why this postseason felt different.",
+    pull: { text: "So, what do you think, do the Buffs have the momentum to change the script this time around?", by: "" },
+    tools: ["Scriptwriting", "Broadcast writing", "Sports news"],
+    media: [
+      { kind: "heading", text: "Bowl Game Announcement" },
+      {
+        kind: "text",
+        body: `Big news for Colorado football fans - the Buffs are headed to a bowl game, and the buzz is all about where they’ll end up. Right now, most analysts are thinking the Alamo Bowl in San Antonio on December 28th is the most likely destination. If that’s the case, they’ll be lining up against a fellow Big 12 team, either Iowa State or BYU; however, Bowl committees announced earlier this year that prior conference ties would remain active in the 2024 postseason. This means the Buffs will be representing the Pac-12 but facing a fellow Big 12 opponent.
+
+Interestingly, Colorado has been to the Alamo Bowl twice before, but unfortunately lost both times. But this year feels different. The team is riding high after a massive 52-0 blowout win over Oklahoma State, arguably their most dominant performance of the season. That kind of energy gives the Buffs a huge boost going into the postseason. Coach Prime is also bringing the star power, confirming that both Travis Hunter and Shedeur Sanders will play in this year’s Bowl game, even though they’re top NFL Draft prospects. That’s some serious commitment to ending the season strong.
+
+There’s still a chance CU ends up at the Holiday Bowl in San Diego or the Las Vegas Bowl instead, but either way, postseason football is back in Boulder for the first time in years. Postseason football games can’t come soon enough. So, what do you think, do the Buffs have the momentum to change the script this time around?`,
+      },
+    ],
+  },
+  {
+    id: "sko-buff-live-show-graphics",
+    title: "Sko Buff Sports Live Show Graphics",
+    type: "social",
+    area: "Broadcast Graphics",
+    club: "Sko Buff Sports",
+    date: "Fall 2025",
+    role: "Designer",
+    thumb: "assets/projects/sko-buff-live-show-graphics/tennis.jpg",
+    focus: "center 30%",
+    credit: "",
+    summary: "Sport-specific background graphics designed for Sko Buff Sports' student-run live show, recapping last week's results and previewing what's next for CU tennis and rugby.",
+    tools: ["Adobe InDesign", "Graphic design", "Broadcast graphics"],
+    media: [
+      {
+        kind: "gallery",
+        items: [
+          { src: "assets/projects/sko-buff-live-show-graphics/tennis.jpg", caption: "CU tennis: last week's result and what's up next" },
+          { src: "assets/projects/sko-buff-live-show-graphics/rugby.jpg", caption: "CU rugby: a win over GCU and the matchup with CSU" },
+        ],
       },
     ],
   },

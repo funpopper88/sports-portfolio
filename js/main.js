@@ -45,6 +45,9 @@ const isWriting = (p) => WRITING_TYPES.includes(p.type);
 // The class tab: every piece whose class is Athletic Media Relations.
 const AMR = "Athletic Media Relations";
 const isAMR = (p) => p.class === AMR;
+
+// Clubs/organizations a piece was made for, with a one-line description.
+const CLUBS = { "Sko Buff Sports": "CU Boulder's student-run sports media club" };
 const matchesFilter = (p, filter) => filter === "all" || (filter === "amr" ? isAMR(p) : p.type === filter);
 
 // Rough reading time for writing pieces.
@@ -69,7 +72,7 @@ function spreadHTML(p, i, mini = false) {
        style="--d:${(i % 4) * 0.05}s" href="project.html?id=${encodeURIComponent(p.id)}">
       <div class="spread-panel">${panel}</div>
       <div class="spread-text">
-        <div class="spread-meta"><span class="cat">${esc(TYPE_LABELS[p.type] || p.type)}</span>${isAMR(p) ? `<span class="cat cat-amr">${AMR}</span>` : ""}<span>${meta}</span></div>
+        <div class="spread-meta"><span class="cat">${esc(TYPE_LABELS[p.type] || p.type)}</span>${isAMR(p) ? `<span class="cat cat-amr">${AMR}</span>` : ""}${p.club ? `<span class="cat cat-club">${esc(p.club)}</span>` : ""}<span>${meta}</span></div>
         <h3>${esc(p.title)}</h3>
         ${quote}
         <p class="dek">${esc(p.summary)}</p>
@@ -78,18 +81,37 @@ function spreadHTML(p, i, mini = false) {
     </a>`;
 }
 
+// The "All" view starts with just the featured pieces; a button at the bottom reveals the rest.
+let showAll = false;
+
 function renderWork(filter = "all") {
   const root = document.getElementById("work-list");
   if (!root) return;
-  const list = sortedProjects().filter((p) => matchesFilter(p, filter));
+  let list = sortedProjects().filter((p) => matchesFilter(p, filter));
+  const trimmed = filter === "all" && !showAll && list.some((p) => p.featured);
+  const hidden = trimmed ? list.filter((p) => !p.featured).length : 0;
+  if (trimmed) list = list.filter((p) => p.featured);
   const writing = list.filter(isWriting);
   const other = list.filter((p) => !isWriting(p));
   root.innerHTML =
-    (writing.length ? `<div class="spreads">${writing.map((p, i) => spreadHTML(p, i)).join("")}</div>` : "") +
+    ((writing.length ? `<div class="spreads">${writing.map((p, i) => spreadHTML(p, i)).join("")}</div>` : "") +
     (other.length
       ? `<div class="more-work">${filter === "all" ? `<h2 class="group-title">Social &amp; Graphics</h2>` : ""}
            <div class="minis">${other.map((p, i) => spreadHTML(p, i, true)).join("")}</div></div>`
-      : "") || `<p class="empty">Nothing here yet.</p>`;
+      : "") || `<p class="empty">Nothing here yet.</p>`) +
+    (hidden
+      ? `<div class="see-all reveal">
+           <p class="see-all-kicker">That's the highlight reel.</p>
+           <button class="btn" type="button" id="see-all">See all ${PROJECTS.length} pieces ↓</button>
+           <p class="see-all-hint">Or browse by category at the top.</p>
+         </div>`
+      : "");
+  root.querySelector("#see-all")?.addEventListener("click", () => {
+    showAll = true;
+    renderWork("all");
+    // land on the first newly shown piece
+    root.querySelectorAll(".spread")[list.length]?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   observeReveals(root);
 }
 
@@ -175,8 +197,24 @@ function setupWelcome() {
   }, 600);
 }
 
+// Skills / Software toggle in the About section.
+function setupSkillToggle() {
+  const toggle = document.querySelector(".skill-toggle");
+  if (!toggle) return;
+  toggle.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    toggle.querySelectorAll("button").forEach((b) => {
+      b.classList.toggle("active", b === btn);
+      b.setAttribute("aria-selected", b === btn);
+    });
+    document.querySelectorAll(".skill-list").forEach((ul) => (ul.hidden = ul.dataset.list !== btn.dataset.skills));
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupChrome();
+  setupSkillToggle();
   setupWelcome();
   renderFilters();
   renderWork();
