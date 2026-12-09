@@ -105,6 +105,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 900; line-height: .95
 .timeline .when { font-size: .8rem; font-weight: 600; color: var(--muted); padding-top: .2rem; }
 .timeline strong { font-family: var(--display); font-size: 1.5rem; text-transform: uppercase; line-height: 1; display: block; }
 .timeline .where { color: var(--muted); font-size: .95rem; }
+.timeline .detail { display: block; font-size: .88rem; margin-top: .3rem; line-height: 1.45; }
 
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .tags li { background: var(--card); border: 2px solid var(--c, var(--line)); padding: calc(.3rem - 2px) calc(.8rem - 2px); border-radius: 999px; font-size: .85rem; font-weight: 600; transition: transform .2s var(--ease), background .2s; }

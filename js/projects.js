@@ -409,6 +409,45 @@ UP NEXT: The Eagles play the Bears on Monday Night Football, Monday, Sept. 28, a
 
   /* ---------------------------------------------------------------- */
   {
+    id: "cu-spring-game-mock-post",
+    title: "Colorado's 2025 Spring Game: A Mock Instagram Carousel",
+    type: "social",
+    class: "Sports Reporting",
+    area: "Social Media Post",
+    date: "Spring 2025",
+    role: "Designer & copywriter (concept)",
+    thumb: "assets/projects/cu-spring-game-mock-post/slide-1.jpg",
+    focus: "center 30%",
+    credit: "Max Miller",
+    summary: "A mock Instagram carousel recapping Colorado's 2025 Spring Game: three designed slides covering the final score, the retired jerseys for Shedeur Sanders and Travis Hunter, and Deion Sanders' postgame reaction, plus the caption to go with them.",
+    pull: { text: "Fall can’t come soon enough in Boulder.", by: "" },
+    tools: ["Graphic design", "Copywriting", "Instagram"],
+    media: [
+      { kind: "heading", text: "The slides" },
+      {
+        kind: "gallery",
+        items: [
+          { src: "assets/projects/cu-spring-game-mock-post/slide-1.jpg", caption: "Slide 1: the final score. Photo: Max Miller" },
+          { src: "assets/projects/cu-spring-game-mock-post/slide-2.jpg", caption: "Slide 2: retiring #2 and #12. Photo: Max Miller" },
+          { src: "assets/projects/cu-spring-game-mock-post/slide-3.jpg", caption: "Slide 3: Coach Prime's reaction. Photo: Max Miller" },
+        ],
+      },
+      { kind: "heading", text: "The caption" },
+      {
+        kind: "text",
+        body: `Swipe through the top moments from Colorado’s 2025 Spring Game 🔥
+
+Coach Prime’s Buffaloes gave fans a taste of what’s to come this fall. With 20,430 fans packing Folsom Field, the third-largest spring game crowd in program history, the energy was electric.
+
+Transfer QB Kaidon Salter led the air attack, going 9-for-11 with 67 yards. Sophomore Ryan Staub and freshman Juju Lewis each scored a touchdown to fire up the crowd.
+
+On the defense, walk-on safety Ben Finneseth shined just hours after being awarded a scholarship by Deion Sanders, who reserves a couple for star players who put in the work both on and off the field. TJ Branch closed the day with a clutch interception, and Buck Buchanan wowed the crowd with a 60-yard bomb through the uprights. The final score was Gold 25 - Black 17.
+
+Fall can’t come soon enough in Boulder. #CoachPrime #CUBuffs #DeionSanders #CollegeFootball #Big12`,
+      },
+    ],
+  },
+  {
     id: "pitt-vt-live-tweets",
     title: "Live-Tweeting Pitt at Virginia Tech",
     type: "social",
@@ -629,7 +668,7 @@ PHOTO — A club rugby pre-season camp post: The lighting, angle, and compositio
     date: "Nov. 2026",
     role: "Writer",
     thumb: "assets/projects/beamer-ball-blocked-kicks/cover.jpg",
-    focus: "center 30%",
+    focus: "center 62%",
     credit: "AP Photo/John Bazemore",
     summary: "A \"boring stat, made interesting\" assignment: how Frank Beamer turned the blocked kick into Virginia Tech's identity, and what the numbers say about the end of his era.",
     pull: { text: "On paper that's a boring number, but it shows how much the program changed in Beamer's last few years.", by: "" },
