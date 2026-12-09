@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- pink football helmet, facing right -->
+  <path d="M7 37C7 19 20 7 36 7c13 0 22 9 22 21v6H45c-3 0-5 2-5 5v9c0 4-3 7-7 7H19C12 55 7 48 7 37z" fill="#ff3d9a" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M14 26c4-9 12-14 22-14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+  <circle cx="27" cy="37" r="4" fill="#141414"/>
+  <path d="M40 41h20M40 48h18M58 34v18M50 34v18" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

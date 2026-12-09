@@ -7,8 +7,10 @@
   <meta name="description" content="Sports portfolio: PR, social media, content, and sports business work.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 
@@ -64,7 +66,7 @@
             <h3 class="reveal">Experience</h3>
             <!-- EDIT: add / remove <li> entries, and check the dates -->
             <ol class="timeline">
-              <li class="reveal"><span class="when">2023 – Present</span><div><strong>Student Marketeer</strong><span class="where">Red Bull · CU Boulder &amp; West region</span></div></li>
+              <li class="reveal"><span class="when">Mar 2023 – Present</span><div><strong>Student Marketeer</strong><span class="where">Red Bull · CU Boulder &amp; West region</span></div></li>
               <li class="reveal"><span class="when">Summers 2025 &amp; 2026</span><div><strong>Global Communications &amp; Brand Engagement Intern</strong><span class="where">Markel</span></div></li>
               <li class="reveal"><span class="when">High school</span><div><strong>Competitive Mountain &amp; Road Cyclist</strong><span class="where">Miller School of Albemarle · Twenty24 women’s Olympic development team</span></div></li>
             </ol>
@@ -85,11 +87,9 @@
           <h2>Let's <span>talk.</span></h2>
           <p>Graduating Spring 2027 and looking for full-time roles in sports PR, social media, and sports media.</p>
           <ul class="socials">
-            <!-- EDIT: your links -->
-            <li><a href="mailto:you@example.com">Email</a></li>
-            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="mailto:jessicashall.22@gmail.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/jessica-s-hall/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.jesshall.me" target="_blank" rel="noopener">Personal Website</a></li>
           </ul>
         </div>
         <div class="contact-actions">
@@ -106,7 +106,19 @@
     <a href="#top">Back to top ↑</a>
   </footer>
 
-  <script src="js/projects.js"></script>
-  <script src="js/main.js"></script>
+  <!-- Note to Curtis: shows the first time someone opens the home page.
+       To remove it after grading, delete this whole block. -->
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+    <div class="welcome-card">
+      <button class="welcome-x" type="button" aria-label="Close" data-close>×</button>
+      <p class="welcome-hi" id="welcome-title">Hi Curtis!</p>
+      <p class="welcome-msg">Thank you so much for a great semester. Hope you enjoy my sports portfolio!</p>
+      <p class="welcome-note">All of my classwork can be found under the <b>Athletic Media Relations</b> tab.</p>
+      <p class="welcome-sign">Best, Jess</p>
+    </div>
+  </div>
+
+  <script src="js/projects.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

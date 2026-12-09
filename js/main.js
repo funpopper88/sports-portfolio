@@ -1,6 +1,6 @@
 // Shared helpers + home page rendering.
 
-const TYPE_WORD = { reporting: "Reporting", essay: "Essay", analysis: "Analysis", social: "Social", graphic: "Graphic", video: "Video", photo: "Photo" };
+const TYPE_WORD = { reporting: "Reporting", essay: "Essay", analysis: "Analysis", pr: "PR", social: "Social", graphic: "Graphic", video: "Video", photo: "Photo" };
 const CITRUS = ["tangerine", "lime", "pink", "sky"];
 
 function esc(s = "") {
@@ -19,6 +19,7 @@ const TYPE_COLORS = {
   reporting: "tangerine",
   essay: "pink",
   analysis: "sky",
+  pr: "lemon",
   social: "lime",
   graphic: "ink",
   video: "tangerine",
@@ -40,6 +41,11 @@ function sortedProjects() {
 }
 
 const isWriting = (p) => WRITING_TYPES.includes(p.type);
+
+// The class tab: every piece whose class is Athletic Media Relations.
+const AMR = "Athletic Media Relations";
+const isAMR = (p) => p.class === AMR;
+const matchesFilter = (p, filter) => filter === "all" || (filter === "amr" ? isAMR(p) : p.type === filter);
 
 // Rough reading time for writing pieces.
 function readMinutes(p) {
@@ -63,7 +69,7 @@ function spreadHTML(p, i, mini = false) {
        style="--d:${(i % 4) * 0.05}s" href="project.html?id=${encodeURIComponent(p.id)}">
       <div class="spread-panel">${panel}</div>
       <div class="spread-text">
-        <div class="spread-meta"><span class="cat">${esc(TYPE_LABELS[p.type] || p.type)}</span><span>${meta}</span></div>
+        <div class="spread-meta"><span class="cat">${esc(TYPE_LABELS[p.type] || p.type)}</span>${isAMR(p) ? `<span class="cat cat-amr">${AMR}</span>` : ""}<span>${meta}</span></div>
         <h3>${esc(p.title)}</h3>
         ${quote}
         <p class="dek">${esc(p.summary)}</p>
@@ -75,13 +81,13 @@ function spreadHTML(p, i, mini = false) {
 function renderWork(filter = "all") {
   const root = document.getElementById("work-list");
   if (!root) return;
-  const list = sortedProjects().filter((p) => filter === "all" || p.type === filter);
+  const list = sortedProjects().filter((p) => matchesFilter(p, filter));
   const writing = list.filter(isWriting);
   const other = list.filter((p) => !isWriting(p));
   root.innerHTML =
     (writing.length ? `<div class="spreads">${writing.map((p, i) => spreadHTML(p, i)).join("")}</div>` : "") +
     (other.length
-      ? `<div class="more-work">${filter === "all" ? `<h2 class="group-title">Social, PR &amp; Graphics</h2>` : ""}
+      ? `<div class="more-work">${filter === "all" ? `<h2 class="group-title">Social &amp; Graphics</h2>` : ""}
            <div class="minis">${other.map((p, i) => spreadHTML(p, i, true)).join("")}</div></div>`
       : "") || `<p class="empty">Nothing here yet.</p>`;
   observeReveals(root);
@@ -90,11 +96,13 @@ function renderWork(filter = "all") {
 function renderFilters() {
   const bar = document.getElementById("filters");
   if (!bar) return;
-  const types = ["all", ...Object.keys(TYPE_LABELS).filter((t) => PROJECTS.some((p) => p.type === t))];
+  const types = ["all", ...(PROJECTS.some(isAMR) ? ["amr"] : []), ...Object.keys(TYPE_LABELS).filter((t) => PROJECTS.some((p) => p.type === t))];
   bar.innerHTML = types
     .map((t, i) => {
-      const n = t === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.type === t).length;
-      return `<button class="filter${i === 0 ? " active" : ""}${t === "all" ? "" : ` c-${TYPE_COLORS[t]}`}" data-filter="${t}">${t === "all" ? "All" : TYPE_LABELS[t]}<sup>${n}</sup></button>`;
+      const n = PROJECTS.filter((p) => matchesFilter(p, t)).length;
+      const label = t === "all" ? "All" : t === "amr" ? AMR : TYPE_LABELS[t];
+      const color = t === "all" ? "" : t === "amr" ? " filter-amr" : ` c-${TYPE_COLORS[t]}`;
+      return `<button class="filter${i === 0 ? " active" : ""}${color}" data-filter="${t}">${label}<sup>${n}</sup></button>`;
     })
     .join("");
   bar.addEventListener("click", (e) => {
@@ -135,8 +143,41 @@ function setupChrome() {
   document.querySelectorAll(".tags li").forEach((li) => li.classList.add(`c-${colorFor(li.textContent)}`));
 }
 
+// Welcome popup (note to Curtis): shows the first time someone opens the home page.
+// To see it again while testing, add ?welcome to the URL (e.g. localhost:8000/?welcome).
+// Delete the #welcome block in index.html to turn it off.
+function setupWelcome() {
+  const box = document.getElementById("welcome");
+  if (!box) return;
+  const KEY = "jh-welcome-seen";
+  let seen = false;
+  try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  const forced = new URLSearchParams(location.search).has("welcome");
+  if (seen && !forced) return;
+  try { localStorage.setItem(KEY, "1"); } catch (e) {}
+  // drop ?welcome from the address so Back/refresh doesn't bring it back
+  if (forced) history.replaceState(null, "", location.pathname + location.hash);
+
+  const close = () => {
+    box.classList.remove("open");
+    setTimeout(() => (box.hidden = true), 300);
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+
+  box.querySelector("[data-close]").addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+
+  setTimeout(() => {
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add("open"));
+    box.querySelector(".welcome-x")?.focus({ preventScroll: true });
+  }, 600);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupChrome();
+  setupWelcome();
   renderFilters();
   renderWork();
   observeReveals();

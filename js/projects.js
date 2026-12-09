@@ -6,9 +6,9 @@
   Each project is one { ... } block. Copy one, paste it, and change the values.
 
   id        unique, lowercase, dashes only (used in the page link: project.html?id=...)
-  type      one of: "reporting" | "essay" | "analysis" | "social" | "graphic" | "video" | "photo"
+  type      one of: "reporting" | "essay" | "analysis" | "pr" | "social" | "graphic" | "video" | "photo"
   area      what side of sports it shows, e.g. "PR" | "Social Media" | "Sports Writing" | "Business" | "Athlete"
-  class     optional course name (hidden if left out)
+  class     optional course name (hidden if left out). "Athletic Media Relations" also puts it in that tab.
   featured  true = moves it to the top of the home page (the first one gets the biggest spread)
   thumb     image path for the tile, e.g. "assets/projects/my-image.jpg" (leave "" for a colored placeholder)
   focus     optional: which part of the photo to keep when it's cropped, e.g. "center top" or "center 20%"
@@ -36,11 +36,11 @@ const PROJECTS = [
     "id": "high-school-mtb-enterprise",
     "title": "From Singletrack to Scholarships: The Rise of High School Mountain Biking in the U.S.",
     "type": "reporting",
+    "featured": true,
     "area": "Enterprise Feature",
     "class": "Sports Reporting",
-    "date": "2025",
+    "date": "Spring 2025",
     "role": "Reporter, writer & photographer",
-    "featured": true,
     "thumb": "assets/projects/high-school-mtb-enterprise/burkes-run-trail.jpg",
     "credit": "Jess Hall",
     "summary": "An enterprise feature on why mountain biking is one of the fastest-growing high school sports in the country, reported from the trails of Charlottesville, Va., with interviews from a pro-turned-coach and a collegiate racer.",
@@ -162,7 +162,7 @@ const PROJECTS = [
     "title": "Stripped: How the Media Covered Jordan Chiles’ Olympic Medal Controversy",
     "type": "analysis",
     "area": "Media Analysis",
-    "date": "2025",
+    "date": "Spring 2025",
     "role": "Writer / analyst",
     "thumb": "assets/projects/jordan-chiles-coverage/cover.jpg",
     "credit": "Amanda Perobelli/Reuters",
@@ -184,6 +184,7 @@ const PROJECTS = [
     "id": "gen-z-womens-sports-research",
     "title": "Do Gen Z Fans Follow Women’s Sports More Than Past Generations?",
     "type": "essay",
+    "featured": true,
     "area": "Research Design",
     "class": "Research Methods",
     "date": "2025",
@@ -291,11 +292,11 @@ const PROJECTS = [
   {
     id: "hurts-breaking-graphic",
     title: "Breaking: Jalen Hurts Ruled Out vs. Panthers",
-    type: "graphic",
+    type: "social",
+    class: "Athletic Media Relations",
     area: "Social Media",
-    date: "Fall 2026",
+    date: "Oct. 2026",
     role: "Designer",
-    featured: false,
     thumb: "assets/projects/hurts-breaking-graphic/graphic.jpg",
     summary:
       "A breaking-news injury graphic for Instagram announcing the Eagles' starting QB is out for Week 6, built to stop the scroll and deliver the news in one glance.",
@@ -314,8 +315,9 @@ const PROJECTS = [
     id: "eagles-titans-recap",
     title: "The Eagles Stay Cool on Lava-Like Turf, Beat Titans 24-20",
     type: "reporting",
+    class: "Athletic Media Relations",
     area: "Game Recap",
-    date: "Sept 23, 2026",
+    date: "Sept. 2026",
     role: "Writer",
     featured: true,
     thumb: "assets/projects/eagles-titans-recap/cover.jpg",
@@ -365,8 +367,9 @@ UP NEXT: The Eagles play the Bears on Monday Night Football, Monday, Sept. 28, a
     id: "pitt-vt-live-tweets",
     title: "Live-Tweeting Pitt at Virginia Tech",
     type: "social",
+    class: "Athletic Media Relations",
     area: "Social Media",
-    date: "Oct 2, 2026",
+    date: "Oct. 2026",
     role: "Social media manager (concept)",
     featured: false,
     thumb: "assets/projects/pitt-vt-live-tweets/cover.jpg",
@@ -442,10 +445,10 @@ UP NEXT: The Eagles play the Bears on Monday Night Football, Monday, Sept. 28, a
     id: "pitt-vt-event-plan",
     title: "What’s Your Event? Gameday Social Plan",
     type: "social",
+    class: "Athletic Media Relations",
     area: "Social Strategy",
-    date: "Sept 24, 2026",
+    date: "Sept. 2026",
     role: "Social strategist (concept)",
-    featured: false,
     thumb: "assets/projects/pitt-vt-event-plan/cover.jpg",
     credit: "Virginia Tech Athletics",
     summary:
@@ -497,10 +500,10 @@ The Virginia Tech vs. Pittsburgh game is a matchup fans have circled on their ca
     id: "cu-coverage-review",
     title: "How’d We Do? Reviewing CU’s Season-Opener Coverage",
     type: "analysis",
+    class: "Athletic Media Relations",
     area: "Coverage Review",
-    date: "Sept 9, 2026",
+    date: "Sept. 2026",
     role: "Writer / analyst",
-    featured: false,
     thumb: "assets/projects/cu-coverage-review/cover.jpg",
     credit: "Liz Munsterteiger",
     summary:
@@ -537,10 +540,10 @@ I’m going to go out on a limb here and say that I don’t have anything that I
     id: "good-bad-social",
     title: "Good Post, Bad Post: A Social Media Teardown",
     type: "analysis",
+    class: "Athletic Media Relations",
     area: "Social Media Critique",
-    date: "Sept 30, 2026",
+    date: "Sept. 2026",
     role: "Analyst",
-    featured: false,
     thumb: "assets/projects/good-bad-social/cover.jpg",
     credit: "Bartek Woliński/Red Bull Content Pool",
     summary:
@@ -571,6 +574,423 @@ PHOTO — A club rugby pre-season camp post: The lighting, angle, and compositio
       },
     ],
   },
+  /* ============ ATHLETIC MEDIA RELATIONS ============ */
+  {
+    id: "beamer-ball-blocked-kicks",
+    title: "Beamer Ball: 136 Blocked Kicks and the Story They Tell",
+    type: "reporting",
+    area: "Stats Feature",
+    class: "Athletic Media Relations",
+    date: "Nov. 2026",
+    role: "Writer",
+    thumb: "assets/projects/beamer-ball-blocked-kicks/cover.jpg",
+    focus: "center 30%",
+    credit: "AP Photo/John Bazemore",
+    summary: "A \"boring stat, made interesting\" assignment: how Frank Beamer turned the blocked kick into Virginia Tech's identity, and what the numbers say about the end of his era.",
+    pull: { text: "On paper that's a boring number, but it shows how much the program changed in Beamer's last few years.", by: "" },
+    tools: ["Feature writing", "Stats storytelling", "Research"],
+    media: [
+      { kind: "heading", text: "BEAMER BALL BABYYYYYYY" },
+      {
+        kind: "text",
+        body: `For most college football teams, a blocked kick comes down to luck and athleticism. Frank Beamer saw it differently. As Virginia Tech's head coach, he taught the Hokies how to block kicks, and they racked up 136 blocks during his time in charge.
+
+Beamer pushed his teams to score from every unit on the field, not just the offense but the defense and special teams too. That approach became known as "Beamer Ball," and it turned into a tradition across campus and the whole Virginia Tech fanbase. The craziest part is how often it actually worked. In the 90s alone, Tech blocked 66 kicks, close to seven a season, for a play most teams are lucky to pull off once a year. And the Hokies didn't just block kicks, they scored off them. By 2010, Tech had scored 44 touchdowns on blocked kicks and punt returns under Beamer. Very few programs valued special teams like that.
+
+Even when the Hokies didn't get a hand on the ball, the threat alone changed the game. Opposing punters were so worried about getting blocked that they rushed their kicks and shanked them, which left Tech's offense with short fields to work with all the time.
+
+As a kid, I didn't know what Beamer Ball was or why I heard about it constantly. As a lifelong sports fan, I now get how much Beamer's coaching style meant to VT football, and how a stat as simple as blocked kicks tells the story of his era. Toward the end of his run the blocks dried up, and in 2013 Tech blocked just one punt. On paper that's a boring number, but it shows how much the program changed in Beamer's last few years.`,
+      },
+    ],
+  },
+  {
+    id: "colderbolder-media-advisory",
+    title: "Media Advisory: The 2026 COLDERBolder 5K on CU Boulder's Campus",
+    type: "pr",
+    area: "Media Relations",
+    class: "Athletic Media Relations",
+    date: "Nov. 2026",
+    role: "Media relations contact",
+    thumb: "assets/projects/colderbolder-media-advisory/cover.jpg",
+    credit: "Glen Delman",
+    summary: "A media advisory inviting Front Range newsrooms to cover the COLDERBolder 5K, with the who, what, when, where and why, plus credentials, parking, camera positions and interview windows.",
+    pull: { text: "Well folks, it's called the COLDERBolder for a reason.", by: "" },
+    tools: ["Media advisory", "Media list building", "Event logistics"],
+    media: [
+      { kind: "heading", text: "Sent to" },
+      {
+        kind: "list",
+        items: [
+          "Colorado Runner Magazine", "Boulder Reporting Lab", "The Colorado Sun", "The Denver Post", "Denver7",
+          "CBS News Colorado", "FOX31", "9News", "KUNC", "Colorado Public Radio", "Westword", "Boulder Beat",
+          "Coloradan Magazine", "CU Independent", "Radio 1190",
+        ],
+      },
+      { kind: "heading", text: "MEDIA ADVISORY: 2026 COLDERBolder 5k Runs Through CU Boulder Campus Saturday, Dec. 5" },
+      {
+        kind: "text",
+        body: `For Immediate Release | Monday, Nov. 30, 2026
+
+Hi all,
+
+The COLDERBolder 5k is back this Saturday for its 24th year. It’s the winter sister to the fan favorite BOLDERBoulder, and it sells out every year, including this year! We’d love to have you on campus to cover it, and everything you need to prepare is listed below.
+
+WHO: Thousands of runners and walkers from across the Front Range, put on by the BOLDERBoulder team. Race organizers and top finishers will be available for interviews at the conclusion of the race.
+
+WHAT: A 5k through CU Boulder’s campus with 14 heats. The first 13 heats are seeded, so runners line up with people of similar speed, and the top three in each race win “Cold Medals.” Race 14 is an open race with no qualifying time, and a walking wave goes off after them. Runners finish inside the Balch Fieldhouse (next to Folsom), where a holiday-themed after party awaits finishers and spectators.
+
+WHEN: Saturday, Dec. 5, 7 to 10 a.m. MT`,
+      },
+      {
+        kind: "list",
+        items: [
+          "6 a.m.: Media check-in and race-day packet pickup opens.",
+          "7:05 a.m.: Race 1 starts.",
+          "7:10 to 8:30 a.m.: Races 2 through 13 start every 5 to 10 minutes.",
+          "9 a.m.: Open race.",
+          "9:15 a.m.: Walking wave goes out.",
+        ],
+      },
+      {
+        kind: "text",
+        body: `WHERE: Balch Fieldhouse, 2055 Regent Dr., Boulder, CO 80302. The start and finish line are both at the Fieldhouse.
+
+WHY: People have started their holiday season with this race for 23 years. With a field this large and races going off every few minutes, there’s a new finish line moment roughly every 10 minutes all morning.`,
+      },
+      { kind: "heading", text: "Logistics" },
+      {
+        kind: "list",
+        items: [
+          "Credentials: Pick up your credential at the media check in table inside the Balch Fieldhouse lobby. Bring a photo ID. The RSVP deadline is Thursday, Dec. 3, at 5 p.m.",
+          "Parking: Credentialed media can park for free in CU Lot 391. Show your credential confirmation email to the lot attendant. Public parking is $5 in Lots 391, 169, and 436, paid by QR code or text through ParkMobile.",
+          "Camera Positions: There is a designated media riser at the finish line in the Fieldhouse. Photographers can shoot along the course from the sidewalk, but please stay off the course itself.",
+          "Interviews: Race organizers and finishers will be available in the media area near the finish intermittently from 8:45 to 10 a.m.",
+          "Weather: Well folks, it’s called the COLDERBolder for a reason. Expect temps below freezing at the start.",
+          "Results: Official results will be posted at bolderboulder.com the same day.",
+        ],
+      },
+      {
+        kind: "text",
+        body: `Questions before Saturday? Call or email with any questions.
+
+See you at the start line,
+Jess Hall
+Media Relations, COLDERBolder 5k`,
+      },
+    ],
+  },
+  {
+    id: "seat-the-press-box",
+    title: "Seat the Press Box: A Game-Day Seating Plan",
+    type: "pr",
+    area: "Game-Day Operations",
+    class: "Athletic Media Relations",
+    date: "Nov. 2026",
+    role: "Media relations planner",
+    thumb: "assets/projects/seat-the-press-box/cover.jpg",
+    credit: "CU Boulder CMDI",
+    summary: "A seating plan for a CU football press box, placing 13 media and staff groups across two rows based on what each one needs to do on game day, with the reasoning behind every seat.",
+    pull: { text: "They still get a seat at the table in the box with the pros and are the future sports reporters of our generation.", by: "" },
+    tools: ["Game-day operations", "Media relations", "Planning"],
+    results: [
+      { label: "Seats", value: "140" },
+      { label: "Groups seated", value: "13" },
+    ],
+    media: [
+      { kind: "heading", text: "The chart" },
+      { kind: "image", src: "assets/projects/seat-the-press-box/seat-map.png", caption: "Where the seats are, looking out at the field: seat 1 is on the right, and front-row seat 40 is about midfield." },
+      { kind: "image", src: "assets/projects/seat-the-press-box/seat-chart.png", caption: "Every seat in both rows, color-coded by group." },
+      { kind: "heading", text: "Why everyone sits where they sit" },
+      {
+        kind: "text",
+        body: `First and foremost, I organized the press box based on who needed to do what job on game day, with a heavy focus on their seniority/the needs of their role. The 50-yard line went to TV stats (seats 27 to 31) and CU stats (seats 32 to 43) in the front row, because their role is to track every single play and the official record depends on them and their ability to clearly see the field. I put our SIDs right next to them in seats 44 to 53 so that if a question or correction needs to go out, it can be handled seamlessly and quickly.
+
+I gave our CU beat writers front row seats 54 to 73, right next to the SIDs on the home side. These are the people who cover us day in and day out and know the roster better than some of our athletic staff, so I wanted them to have easy access to the field and stats. The secondary beat writers are seated right behind them in row two, seats 11 to 30, so the outlets that send more than one person can stay close to each other.
+
+I kept the visiting side together on the far-right end of the front row. Visiting coms got seats 1 to 6 and visiting beat writers got 7 to 16, so the visiting SID can manage their own people without having to search around the box for them. National media went in seats 17 to 26, between the visitors and the 50. They show up when there’s a story, good or bad, so I wanted them with a solid view of the whole stadium and close enough to midfield that they feel heard.
+
+Creative is at the far-left end of the front row, seats 74 to 80. That’s our own content team and they’re up and moving all game shooting, posting, communicating, and moving around the box, so an end seat lets them come and go without getting in any other groups’ way. In row two, NFL scouts are on the far-right end (seats 1 to 10) since they’re there to watch specific players, hopefully not to work with the rest of the room, so a quieter end spot made sense for them.
+
+Local TV (seats 31 to 40) and radio (seats 41 to 50) are in the middle of row two near the stairs, because they need to run down for sound bites and the postgame presser to make their 5 and 10 o’clock deadlines. Student media went at the end of row two in seats 51 to 60. They still get a seat at the table in the box with the pros and are the future sports reporters of our generation, so I wanted to treat them with respect now. They also, similarly to content, move around all game to get clips and content, so having them on the end makes it easiest for everyone.`,
+      },
+    ],
+  },
+  {
+    id: "talking-points",
+    title: "Talking Points: Oklahoma's Head Coach After the 2026 Ground Stop",
+    type: "pr",
+    area: "Crisis Communications",
+    class: "Athletic Media Relations",
+    date: "Nov. 2026",
+    role: "Communications strategist",
+    thumb: "assets/projects/talking-points/cover.jpg",
+    focus: "center 30%",
+    credit: "Dustin Markland/Getty Images",
+    summary: "Stepping into the shoes of Oklahoma's head coach after the 2026 flight grounding stranded teams across the country: three talking points and a prepared answer to the toughest question.",
+    pull: { text: "Stand by the message, own the delivery.", by: "" },
+    tools: ["Talking points", "Crisis communications", "Media prep"],
+    media: [
+      { kind: "heading", text: "The assignment" },
+      {
+        kind: "text",
+        body: `For this assignment, we put ourselves in the shoes of Oklahoma's head coach during the 2026 season, after a nationwide flight grounding stranded many teams. These are the talking points I'd bring to the podium, plus my answer to the toughest question I'd expect.`,
+      },
+      { kind: "heading", text: "Talking point 1: Stand by the message, own the delivery." },
+      {
+        kind: "text",
+        body: `I'd say the same thing time and time again about how my emotions were over what was best for our student athletes. That being said, posting online after midnight while emotions were running high definitely made the media story more about me and less about our players. That's on me.`,
+      },
+      { kind: "heading", text: "Talking point 2: This isn't an Oklahoma problem, it's an SEC/CFB problem." },
+      {
+        kind: "text",
+        body: `A nationwide ground stop could strand any team in the league on any Friday, especially in the world we live in today. Right now there's no precedent on what to do when that happens, so decisions get made on a dime and under pressure. We want to work with the conferences to create a travel disruption protocol, so the next school isn't scrambling at midnight like we were and suddenly compromising our athletes' health and regimens.`,
+      },
+      { kind: "heading", text: "Talking point 3: Our fans gave up their Sunday, and we owe them." },
+      {
+        kind: "text",
+        body: `Our fans changed flights, missed work, and rearranged plans to fill the stadium on a day they never planned for. They showed up angry and loud, and our team gave them the win they deserved. We're looking at how to thank the fans who were there, because that kind of loyalty shouldn't go unnoticed.`,
+      },
+      { kind: "heading", text: "The tough question" },
+      {
+        kind: "text",
+        body: `Q: Knowing how much backlash it got from the League, Ole Miss, and the national media, would you post your statement again if given the chance?
+
+A: The substance, yes. I stand by my message and will always speak up for our program and our players, but I'd handle the tone and timing differently. What matters more to me now is getting a real plan in place with the SEC, so no school has to go through a weekend like that again.`,
+      },
+    ],
+  },
+  {
+    id: "eagles-commanders-game-notes",
+    title: "Game Notes: Eagles 24, Commanders 22",
+    type: "pr",
+    area: "Game Notes",
+    class: "Athletic Media Relations",
+    date: "Sept. 2026",
+    role: "Writer",
+    thumb: "assets/projects/eagles-commanders-game-notes/cover.jpg",
+    focus: "center 30%",
+    credit: "Kiel Leggere/Philadelphia Eagles",
+    summary: "Postgame notes from the Eagles' Week 1 win over Washington, written the way a team communications staff hands them to the media: the result, the standout performances and the plays that decided it.",
+    pull: { text: "DT Moro Ojomo delivered the real game-winner by stopping Washington's two-point conversion with under a minute left.", by: "" },
+    tools: ["Game notes", "Stats", "Concise writing"],
+    media: [
+      { kind: "heading", text: "Commanders @ Eagles, Week 1" },
+      {
+        kind: "list",
+        items: [
+          "Eagles beat the Commanders 24-22 in a nail-biter to open the season.",
+          "Jalen Hurts made his debut under new OC Sean Mannion, going 14/25 for 203 yards, 3 TDs, and 0 picks. He also got it done on the run game, adding 46 rushing yards on 7 carries.",
+          "TE Dallas Goedert had his fifth career two-touchdown game, including a standout 43-yard TD catch.",
+          "First-year Eagle WR Dontayvion Wicks made an instant impact in his Eagles debut, hauling in a 64-yard catch to assist one of Goedert's TDs, and his own 9-yard TD.",
+          "Two huge defensive stops helped seal the win for the Eagles; DT Jalen Carter blocked a PAT in the second quarter, which kept the game at a 2-pt margin instead of 1, and DT Moro Ojomo delivered the real game-winner by stopping Washington's two-point conversion with under a minute left.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "broncos-chiefs-ledes",
+    title: "Two Ledes: Broncos 24, Chiefs 9",
+    type: "reporting",
+    area: "Lede Writing",
+    class: "Athletic Media Relations",
+    date: "Sept. 2026",
+    role: "Writer",
+    thumb: "assets/projects/broncos-chiefs-ledes/cover.jpg",
+    credit: "Gabriel Christus/Denver Broncos",
+    summary: "Two ways to open the story of Denver finally beating Kansas City: one leads with the losing streak, the other with Patrick Mahomes.",
+    pull: { text: "Denver finally beat Patrick Mahomes, winning 24-9 in their 13th career meeting.", by: "" },
+    tools: ["Lede writing", "AP style"],
+    media: [
+      { kind: "heading", text: "Lede 1: The streak" },
+      {
+        kind: "text",
+        body: `DENVER — The Broncos and Chiefs met on Sunday, Oct. 29, at Mile High, where Denver was able to break their 16-game losing streak over Kansas City in a 24-9 win.`,
+      },
+      { kind: "heading", text: "Lede 2: Mahomes" },
+      {
+        kind: "text",
+        body: `DENVER — The Broncos hosted the Chiefs on Sunday, Oct. 29, at Mile High, where Denver finally beat Patrick Mahomes, winning 24-9 in their 13th career meeting.`,
+      },
+    ],
+  },
+  {
+    id: "eagles-giveaway-video-analysis",
+    title: "Eagles Giveaway Social Video Analysis",
+    type: "analysis",
+    area: "Social Video",
+    class: "Athletic Media Relations",
+    date: "Oct. 2026",
+    role: "Analyst",
+    thumb: "assets/projects/eagles-giveaway-video-analysis/cover.jpg",
+    focus: "center 25%",
+    credit: "Philadelphia Eagles, video still",
+    summary: "A breakdown of the Eagles' cross-platform video where players described a fan and the social team found them to hand over signed gear: what made it work, and what could have pushed the views higher.",
+    pull: { text: "The gift tags remaining at the top as the media team searched for each fan was a great touch that kept viewers engaged and turned the video into a \"where's waldo\" style game.", by: "" },
+    tools: ["Social video", "Content strategy", "Platform analysis"],
+    media: [
+      {
+        kind: "text",
+        body: `The video I picked is the Philadelphia Eagles' "We asked the players to pick who we gave their autographed stuff to" video posted to Instagram, Facebook, X, and Tik Tok in October 2026. I love giveaways, so including this concept with players, not just seeing fans' reactions, caught my eye immediately. This video mainly fits into giveaways, events, and behind-the-scenes.
+
+Five players gave away signed merch and items to fans of their choosing, by describing something about the fan. For example, Cooper DeJean picked a "younger player in a kelly green jersey" and then the social media team found a fan matching that description and gave them a signed DeJean jersey. I like the holiday style of this video, although I think the views could have been increased by doing this around Christmas time. The gift tags remaining at the top as the media team searched for each fan was a great touch that kept viewers engaged and turned the video into a "where's waldo" style game.
+
+My favorite moment was saved for last when Jordan Davis chose to give a signed football to someone wearing a Davis or... Jalen Carter jersey, with Davis saying that he picked Carter since they're locker mates. How wholesome! The production was great with a good mix of sped up shots for timing purposes, music was an adequate volume while anyone was speaking, and they used good, engaging sound effects that weren't distracting.`,
+      },
+      { kind: "link", href: "https://www.instagram.com/reel/Deju01FRDdw/", label: "Watch the video on Instagram" },
+    ],
+  },
+  {
+    id: "eagles-cowboys-full-game",
+    title: "Eagles vs. Cowboys: Full Game Recap",
+    type: "reporting",
+    featured: true,
+    area: "Full Game Coverage",
+    class: "Athletic Media Relations",
+    date: "Oct. 2026",
+    role: "Writer & social media manager",
+    featured: true,
+    thumb: "assets/projects/eagles-cowboys-full-game/cover.jpg",
+    credit: "Kiel Leggere/Philadelphia Eagles",
+    summary: "Full game-day coverage of Monday Night Football against Dallas, written from the Eagles' side: a pregame preview, a postgame recap, in-game X posts, the final-score graphic, a Facebook recap post, and the photo and video I'd push after a tough loss.",
+    pull: { text: "Wear green. Get loud. Fly, Eagles, Fly.", by: "" },
+    tools: ["Game previews", "Game recaps", "Live social", "Photo & video selection"],
+    media: [
+      { kind: "heading", text: "Preview: Saquon’s Back, Dallas Is in Town, and the Linc Is Ready" },
+      {
+        kind: "text",
+        body: `PHILADELPHIA—Monday nights at the Linc are known for being rowdy. Put the Dallas Cowboys on the other sideline, and you might just want to bring earplugs.
+
+It’s Week 7, it’s Monday Night Football, and it’s Dallas. If you need more motivation than that, we can’t help you. Both teams are walking in at 2-4, both are chasing the Giants in the NFC East, and both know tonight could be the turning point of the season. We’d like it to be ours.
+
+GAME INFO: Monday, Oct. 26 • 8:15 p.m. ET • Lincoln Financial Field, Philadelphia, Pennsylvania
+
+THE STORYLINE: The Birds are coming in hungry looking to snap a four-game losing streak after last week’s 25-14 loss to Carolina. The Cowboys have dropped two straight of their own, most recently losing 23-13 at Green Bay. Somebody’s losing streak ends tonight.
+
+Tanner McKee makes his second straight start as QB while Jalen Hurts continues to focus on his health on injured reserve. No. 1 has the whole team beside him, and we know he’ll be watching and cheering on his beloved Birds from the sideline.
+
+McKee is coming into the game with some strong reinforcements despite our lengthy injury report. Saquon Barkley is BACK after missing the last two games with a hamstring injury, and left guard Landon Dickerson returns after five weeks on the shelf.
+
+With DeVonta Smith and Dontayvion Wicks sidelined, rookie Makai Lemon is stepping into his biggest spotlight yet. Our first-round pick out of USC is about to find out what Monday night at the Linc sounds like. Hollywood Brown, Darius Cooper, and Dallas Goedert round out our pass-catchers who are eager to put a hurting on the Cowboys.
+
+SERIES HISTORY: Dallas holds the all-time edge at 75-59, playoffs included, but the Eagles have won three of the last four meetings between the two teams.
+
+Last season’s final matchup between the rivals still stings a little. We won the season opener 24-20 right here at the Linc, then let a 21-0 lead slip away in Dallas before a field goal as time expired sent us home with a 24-21 loss. Consider this our revenge.
+
+McKee already has a page in this rivalry’s history book. In week 17 of 2024, he came off the bench and threw two TD passes in a 41-7 win over Dallas that clinched us the NFC East. We’re hoping for a repeat on the field tonight.
+
+MATCHUP TO WATCH: Keep a close eye on our defensive front. The Cowboys rank 30th in the league at 76 rushing yards per game, and Jordan Davis, Jalen Carter, and co. plan on keeping it that way. Make Dallas one-dimensional, and our secondary gets its shot at Dak Prescott, CeeDee Lamb, and George Pickens.
+
+HOW TO WATCH AND LISTEN: 8:15 p.m. ET on ABC and ESPN; ManningCast on ESPN2; and Radio 94WIP with Merrill Reese (his 50th season!) and Mike Quick.
+
+Wear green. Get loud. Fly, Eagles, Fly.`,
+      },
+      { kind: "heading", text: "Recap: Eagles Fight Back to Lead, Come Up Short 38-21" },
+      {
+        kind: "text",
+        body: `PHILADELPHIA—The Eagles fought back to take a 21-20 lead in the third quarter Monday night, but the Dallas Cowboys answered with 18 straight points to win 38-21 at Lincoln Financial Field.
+
+The loss drops Philly to 2-5 and marks its fifth straight loss. Dallas (3-4) moves ahead of the Eagles in the NFC East.
+
+Tanner McKee went 23 of 35 for 211 yards, and threw a touchdown and an interception in his second start in place of Jalen Hurts. Rookie WR Makai Lemon led the team with seven catches for 67 yards and the first TD of his NFL career.
+
+“Appreciate my teammates,” Lemon said after the game. “Tanner gave me a great ball, the receivers did their job.”
+
+Saquon Barkley returned after missing two games with a hamstring injury and made the most of his limited snaps, rushing seven times for 62 yards (8.9 per carry) and a TD. His back locked up after a 29-yard run on the opening drive, so Dameon Pierce picked up the slack with 47 yards and a TD.
+
+After the game, Barkley did something he says he rarely does: he spoke to the whole locker room. It was a fitting moment for an injury-riddled team that just lost its fifth straight game for the first time since 2016.
+
+“I felt like the moment was right,” Barkley said. “We put ourselves in this situation. Now we’ve got to dig ourselves out of it.”
+
+Our offense finished with 321 total yards, 121 of them on the ground. Dallas put up 416 yards, led by 155 rushing yards from Javonte Williams and three touchdown passes from Dak Prescott. Zack Baun led the Eagles with nine tackles.
+
+“All that matters is we improve,” head coach Nick Sirianni said after the game.
+
+HOW IT HAPPENED: Dallas got the ball first and turned its opening drive into a 55-yard field goal for a 3-0 lead.
+
+The Eagles answered in a hurry. McKee hit Barkley for 12 yards on the first snap, Barkley ripped off 29 more on the next, and Lemon added 21 on a crosser. Two plays later, Barkley bounced outside and beat everyone to the right pylon for an 8-yard touchdown sending Philly to a 7-3 lead. Dallas went back on top 10-7 when Prescott found CeeDee Lamb on a corner route for a 9-yard score.
+
+Philly’s next drive had a little bit of everything. A Tush Push look drew Dallas offside at fourth-and-1, Hollywood Brown tapped both toes for his first catch of the season, and Darius Cooper turned a third-and-10 screen into 17 yards. Pierce finished it with a 5-yard run to put the Eagles up 14-10 early in the second quarter.
+
+The Cowboys returned the next kickoff for a touchdown, but a holding flag wiped it off the board. Dallas answered immediately, scoring on the next drive when Prescott dropped a 21-yard touchdown pass to George Pickens, bringing the game to 17-14.
+
+Late in the half, Braden Mann’s punt pinned Dallas at its own 2-yard line, and the defense forced a three-and-out. The Eagles went three-and-out too, though, and Brandon Aubrey hit a 27-yarder with three seconds left in the half to send Dallas into halftime up 20-14.
+
+The third quarter opened with the Eagles’ best drive of the season. They went 84 yards in just under 10 minutes, converting a third-and-4, a fourth-and-1, and a third-and-5 along the way. On third-and-goal from the 4, Lemon caught a slant, absorbed a huge hit that made Eagles fans everywhere hold their breath, and spun into the end zone to put Philly up 21-20. It was the Eagles’ first third-quarter touchdown of the season.
+
+Dallas responded right away. Prescott found Lamb again for a 16-yard score and ran in the two-point try himself, making it 28-21 heading into the fourth.
+
+The defense held strong in the red zone early in the fourth, but Aubrey’s 24-yard field goal continued to push Dallas’ lead to 31-21.
+
+An 18-yard strike from McKee to Dallas Goedert got the Eagles looking alive again, but Dallas linebacker DeMarvion Overshown picked off McKee just a few plays later. The defense got the ball back with a three-and-out, but a sack and a fourth-down incompletion turned it over at the Eagles’ 17.
+
+Williams sealed it with a 2-yard touchdown run with about two and a half minutes left. Lemon moved the chains one last time on fourth down, but the clock ran out at midfield.
+
+UP NEXT: The Eagles head to Washington to take on the Commanders on Sunday Night Football, Sunday, Nov. 1. Kickoff is at 8:20 p.m. ET on NBC.`,
+      },
+      { kind: "heading", text: "In-game X posts" },
+      {
+        kind: "gallery",
+        items: [
+          { src: "assets/projects/eagles-cowboys-full-game/x-saquon-td.jpg", caption: "Concept mockup: Barkley's opening-drive TD" },
+          { src: "assets/projects/eagles-cowboys-full-game/x-cooper.jpg", caption: "Concept mockup: Cooper's third-down conversion" },
+          { src: "assets/projects/eagles-cowboys-full-game/x-halftime.jpg", caption: "Concept mockup: halftime update" },
+        ],
+      },
+      { kind: "heading", text: "Instagram final graphic & Facebook recap post" },
+      {
+        kind: "gallery",
+        items: [
+          { src: "assets/projects/eagles-cowboys-full-game/ig-final.jpg", caption: "Concept mockup: Instagram final-score graphic" },
+          { src: "assets/projects/eagles-cowboys-full-game/fb-recap.jpg", caption: "Concept mockup: Facebook recap post" },
+        ],
+      },
+      { kind: "heading", text: "The photo" },
+      { kind: "image", src: "assets/projects/eagles-cowboys-full-game/cover.jpg", caption: "Makai Lemon's first NFL touchdown. Photo: Kiel Leggere/Philadelphia Eagles" },
+      {
+        kind: "text",
+        body: `I picked this photo as my overall game takeaway pic and as the photo I chose for the Facebook recap post because I think it truly represents a sense of pride and hope in such a hard time to be an Eagles fan. With an injury report longer than a CVS receipt, the Eagles have faced more adversity this season than most of their seasons in the last 10 years. Makai Lemon, our first-round draft pick this season, scored his first NFL touchdown against the Birds’ nastiest rival. After barreling through a hard hit and diving to the ground, Lemon created not only a glimmer of hope in the game, but a picturesque representation of the perseverance the Eagles have pushing through, playing without so many of their key starters. Additionally, this photo is one of my favorite shots from the whole game due to the composition, capturing Lemon as he crashes to the ground, scoring the Eagles’ first third-quarter touchdown this season against our deepest competitor.`,
+      },
+      { kind: "heading", text: "The video" },
+      {
+        kind: "text",
+        body: `For my postgame video, I would push the clip of Saquon Barkley addressing the locker room after the loss across Instagram, X, and Facebook. With Jalen Hurts out for the season, and potentially for the rest of his career, the Eagles lost more than just their starting quarterback. They lost the voice of their locker room. Barkley admitted after the game that he’s “not really a big talker” and usually leads by example, but he felt like the moment was right to step up. This clip shows what leadership looks like when your leaders are gone: someone stepping into an uncomfortable role because the team truly needs it. It also tells yet another story of perseverance; Barkley played through a back injury in his first game back from a hamstring injury, then still found the energy to rally his teammates after their fifth straight loss. After a 38-21 loss at home to Dallas, fans don’t want another highlight reel, they need a reason to keep believing. A raw, behind-the-scenes moment like this humanizes this struggling team and gives fans that reason and that inside look, while also showing that the locker room hasn’t thrown in the towel on this season.
+
+Post copy: Saquon isn’t much of a talker. Tonight, he felt like the moment was right. #FlyEaglesFly`,
+      },
+      { kind: "link", href: "https://www.instagram.com/reel/De_BfElD_5D/", label: "Watch the clip on Instagram" },
+    ],
+  },
+  {
+    id: "vote-boost-new-stat",
+    title: "Vote Boost: A New Stat for Dancing with the Stars",
+    type: "pr",
+    area: "Stat Concept",
+    class: "Athletic Media Relations",
+    date: "Oct. 2026",
+    role: "Creator",
+    thumb: "assets/projects/vote-boost-new-stat/cover.jpg",
+    credit: "Eric McCandless/Disney",
+    summary: "A new stat that measures how much fan votes save couples from elimination on Dancing with the Stars, plus how to track it and push it on social each week.",
+    pull: { text: "That shows us they've got a strong fanbase behind them, even if the judges aren't scoring in their favor.", by: "" },
+    tools: ["Stat creation", "Social strategy"],
+    media: [
+      { kind: "heading", text: "The stat" },
+      {
+        kind: "text",
+        body: `The stat that I want to create is called Vote Boost, and it's a way to track how much influence fan votes have in saving couples week-to-week on Dancing with the Stars. Each week the judges' scores and viewer votes get combined to decide who goes home, but the show never tells us how many votes each couple gets. The only points we can verifiably factor in are the judges' votes, so, Vote Boost looks at the two couples at the bottom of the judges' scores each week and checks if they made it through or not. If they do, it's almost certain that the fan votes are what saved them.`,
+      },
+      { kind: "heading", text: "How to track it" },
+      {
+        kind: "text",
+        body: `Tracking it would be simple because all the stats we need to create Vote Boost are already available on the show. I'd write down the judges' scores, figure out who's the bottom two from there, and then track who gets eliminated. An example of this is if a celebrity lands in the bottom two four times and survives every time, they'd have a 100% Vote Boost. That shows us they've got a strong fanbase behind them, even if the judges aren't scoring in their favor.`,
+      },
+      { kind: "heading", text: "How to share it" },
+      {
+        kind: "text",
+        body: `One way I'd highlight this on social is by pushing a weekly Vote Boost fan favorite post the day after each show. This would spotlight the couple the fans saved even though the judges' scores put them at the bottom. In style with the show's current socials, I'd post a short clip of the couple reacting and thanking their fans for keeping them in the competition. Outlets covering the show could also use it in their recaps, and to highlight the fan bases that are working hard to show up every week.`,
+      },
+    ],
+  },
 ];
 
 // Categories, in the order they appear in the filters and the collage.
@@ -578,11 +998,12 @@ const TYPE_LABELS = {
   reporting: "Reporting",
   essay: "Essays & Research",
   analysis: "Media Analysis",
-  social: "Social",
+  pr: "Media Relations",
+  social: "Social & Graphics",
   graphic: "Graphics",
   video: "Video",
   photo: "Photo",
 };
 
 // Categories that are writing: their tiles show the headline instead of an image.
-const WRITING_TYPES = ["reporting", "essay", "analysis"];
+const WRITING_TYPES = ["reporting", "essay", "analysis", "pr"];

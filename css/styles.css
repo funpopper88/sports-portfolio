@@ -11,6 +11,7 @@
   --lime: #b5e61d;
   --pink: #ff3d9a;
   --sky: #3db8ff;
+  --lemon: #ffd23f;
 
   --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
   --body: "Inter", system-ui, sans-serif;
@@ -33,6 +34,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 900; line-height: .95
 .c-lime { --c: var(--lime); }
 .c-pink { --c: var(--pink); }
 .c-sky { --c: var(--sky); }
+.c-lemon { --c: var(--lemon); }
 .c-ink { --c: var(--ink); }
 /* black tiles/heroes get light text */
 .project-hero.c-ink, .results .c-ink { color: var(--bg); }
@@ -228,6 +230,9 @@ figcaption { font-size: .85rem; color: var(--muted); margin-top: .6rem; }
 .spread-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; font-size: .75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
 .spread-meta .cat { background: var(--c); color: var(--ink); padding: .2rem .6rem; border-radius: 999px; font-weight: 700; }
 .c-ink .spread-meta .cat { color: var(--bg); }
+.spread-meta .cat.cat-amr { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: calc(.2rem - 1.5px) calc(.6rem - 1.5px); }
+/* class tab: black-and-white striped dot so it stands apart from the categories */
+.filter-amr::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .45em; vertical-align: .05em; border: 1px solid var(--ink); background: repeating-linear-gradient(45deg, var(--ink) 0 2px, var(--bg) 2px 4px); }
 .spread h3 { font-size: clamp(1.8rem, 3vw, 2.7rem); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; transition: color .2s; }
 .spread blockquote { margin: 0; padding-left: .9rem; border-left: 4px solid var(--c); font-size: 1.08rem; font-style: italic; line-height: 1.4; }
 .spread blockquote cite { display: block; font-style: normal; font-size: .78rem; color: var(--muted); margin-top: .25rem; }
@@ -275,4 +280,22 @@ figcaption { font-size: .85rem; color: var(--muted); margin-top: .6rem; }
 @media (max-width: 860px) {
   .about-details .facts { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
   .about-cols { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---------- Welcome popup ---------- */
+.welcome { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1.25rem; background: rgba(20, 20, 20, .45); backdrop-filter: blur(4px); opacity: 0; transition: opacity .3s var(--ease); }
+.welcome[hidden] { display: none; }
+.welcome.open { opacity: 1; }
+.welcome-card { position: relative; width: min(560px, 100%); display: flex; flex-direction: column; gap: 1.4rem; background: var(--bg); border-radius: calc(var(--radius) * 1.5); padding: 2.5rem 2.5rem 2rem; box-shadow: 0 30px 80px rgba(0, 0, 0, .25); border-top: 8px solid var(--tangerine); transform: translateY(24px) scale(.96); transition: transform .45s var(--ease); }
+.welcome.open .welcome-card { transform: none; }
+.welcome-card p { margin: 0; font-family: var(--display); font-weight: 800; color: var(--ink); line-height: 1.1; }
+.welcome-hi { font-size: clamp(1.7rem, 4.5vw, 2.1rem); text-align: left; padding-right: 3rem; }
+.welcome-msg { font-size: clamp(2rem, 6vw, 2.7rem); text-align: center; padding: .5rem 0; }
+.welcome-note { font-family: var(--body) !important; font-weight: 500 !important; font-size: 1rem; line-height: 1.5 !important; text-align: center; color: var(--muted) !important; }
+.welcome-note b { color: var(--ink); }
+.welcome-sign { align-self: flex-end; font-family: "Great Vibes", cursive !important; font-weight: 400 !important; font-size: clamp(2.6rem, 7vw, 3.2rem) !important; color: var(--ink) !important; transform: rotate(-4deg); }
+.welcome-x { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: var(--ink); color: var(--bg); border: 0; border-radius: 10px; font-size: 1.9rem; line-height: 1; cursor: pointer; transition: background .2s, color .2s, transform .2s var(--ease); }
+.welcome-x:hover { background: var(--tangerine); color: var(--ink); transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .welcome, .welcome-card { transition: none; }
 }
