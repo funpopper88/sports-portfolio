@@ -88,6 +88,50 @@ const PROJECTS = [
     ]
   },
   {
+    id: "ava-priest-profile",
+    title: "CU Soccer’s Ava Priest Balances Team Success with Professional Aspirations",
+    type: "reporting",
+    area: "Athlete Profile",
+    class: "Sports Reporting",
+    date: "Spring 2025",
+    role: "Reporter, writer & photographer",
+    thumb: "assets/projects/ava-priest-profile/cover.jpg",
+    focus: "center 35%",
+    credit: "Jess Hall",
+    summary: "A profile of CU women's soccer player Ava Priest, a Boulder native who landed at Colorado after a frustrating recruitment and is now chasing a professional career, with an outside perspective from a women's soccer coach.",
+    pull: { text: "I do wonder what it’d be like to be a normal college kid sometimes, but I wouldn’t be who I am today without soccer.", by: "Ava Priest, CU women's soccer" },
+    tools: ["Interviewing", "Profile writing", "Photography", "SEO headlines"],
+    media: [
+      { kind: "image", src: "assets/projects/ava-priest-profile/portrait.jpg", caption: "Ava Priest. Photo: Jess Hall" },
+      {
+        kind: "text",
+        body: `Ava Priest’s journey from her hometown of Boulder to the University of Colorado women’s soccer team wasn’t the seamless homecoming many might expect. Despite growing up just minutes from CU, her college recruitment process was frustrating, and Colorado became more of a fallback than a dream destination. Now a hopeful pre-professional, Ava is using her time in Boulder as a stepping stone towards the next level, determined to make the most of every opportunity on her path to the pros.
+
+Ava started playing soccer at age four, but it wasn't until she was around nine that she saw a future in the sport. That passion, however, did not translate into an easy recruitment process. Unlike players who commit early in high school, she only had two offers from schools she didn't want to attend. Frustrated, Ava considered playing overseas instead. But fate had other plans. A coach who recognized her talent late in high school connected her with Colorado, and Ava’s story took a new turn.
+
+Now a key player at CU, Ava plays multiple positions including center mid, wing, and outside back, but her impact extends beyond her versatility. On the field, she's known for her creativity, energy, and ability to bring a spark to the game. She thrives in high-pressure situations, with one of her most memorable moments being CU’s victory over Georgia in the first round of a tournament last fall.
+
+Ava’s ambitions extend beyond college soccer. She doesn’t plan to play all four years at CU, as she's already lined up tryouts with professional teams in the U.S. this summer. If she performs well, she could be signed on the spot. Balancing personal goals with team commitments has been a challenge, and she admits that while she loves extra training, the team must come first.
+
+Her international experiences have also influenced her playing style. That global perspective, along with early influences like her Argentinian coach who encouraged her creativity, helped shape her unique style on the field.
+
+Allie Albright, a women’s soccer coach in Virginia, emphasizes the importance of adaptability. “Some of the best players aren't just technically skilled, but they know how to adjust in the moment,” she says. “The ability to read the game and change with it is what separates the great from the good.”
+
+Ava’s long term goal is clear: she wants to play in the Champions League, win a game, and be the best player on the field. In the short term, if she stays at CU, she wants to help her team win the Big 12 Championship. But like many female athletes, she understands the challenges of professional soccer. The low pay and need for many players to take second jobs means financial stability isn't guaranteed. “It’s getting better,” she says, “but it’s still not sustainable for a lot of players.”
+
+Off the field, Ava leads by example rather than words. She describes herself as hardworking, “a little lost” and easygoing - three words her teammates and coaches would likely agree with. Although she's deeply committed to soccer, she also values time outside the game, whether it's coaching kids, spending time outdoors, or appreciating the support system she's built.
+
+Her commitment to soccer has come at a cost. She's missed out on school dances, social experiences, and even something as simple as studying in CU’s library. “I do wonder what it’d be like to be a normal college kid sometimes,” she admits, “but I wouldn’t be who I am today without soccer.”
+
+Albright also highlighted the importance of mental resilience. “I’ve seen talented players struggle when the pressure is on. The ones who succeed embrace those moments,” she says.
+
+Through it all, Ava has learned that hard work pays off. Not getting recruited was the most pivotal moment of her career; not because it broke her, but because it pushed her to work even harder. Now, as she stands on the edge of a professional career, she knows that same determination will continue to propel her forward.
+
+For now, she remains focused. Each game, each training session, each opportunity to improve adds up to her bigger dream. If there's one thing Ava has proven, it's that no matter the obstacles, she'll find a way forward.`,
+      },
+    ],
+  },
+  {
     "id": "the-time-is-now",
     "title": "The Time Is Now",
     "type": "essay",
@@ -188,7 +232,7 @@ const PROJECTS = [
     "featured": true,
     "area": "Research Design",
     "class": "Research Methods",
-    "date": "2025",
+    "date": "Summer 2025",
     "role": "Researcher",
     "thumb": "assets/projects/gen-z-womens-sports-research/cover.jpg",
     "credit": "Nebraska Athletics",
@@ -1000,8 +1044,8 @@ Post copy: Saquon isn’t much of a talker. Tonight, he felt like the moment was
     date: "Fall 2024",
     club: "Sko Buff Sports",
     role: "Scriptwriter",
-    thumb: "",
-    credit: "",
+    thumb: "assets/projects/buffs-bowl-live-show-reader/cover.jpg",
+    credit: "Sko Buff Sports live show still, Fall 2025",
     summary: "A reader written for Sko Buff Sports' live show and read on air from the teleprompter: where Colorado football's bowl bid was likely headed, and why this postseason felt different.",
     pull: { text: "So, what do you think, do the Buffs have the momentum to change the script this time around?", by: "" },
     tools: ["Scriptwriting", "Broadcast writing", "Sports news"],
@@ -1018,26 +1062,36 @@ There’s still a chance CU ends up at the Holiday Bowl in San Diego or the Las 
     ],
   },
   {
-    id: "sko-buff-live-show-graphics",
-    title: "Sko Buff Sports Live Show Graphics",
+    id: "sko-buff-tennis-graphic",
+    title: "CU Tennis Live Show Graphic",
     type: "social",
     area: "Broadcast Graphics",
-    club: "Sko Buff Sports",
     date: "Fall 2025",
+    club: "Sko Buff Sports",
     role: "Designer",
-    thumb: "assets/projects/sko-buff-live-show-graphics/tennis.jpg",
+    thumb: "assets/projects/sko-buff-tennis-graphic/graphic.jpg",
     focus: "center 30%",
     credit: "",
-    summary: "Sport-specific background graphics designed for Sko Buff Sports' student-run live show, recapping last week's results and previewing what's next for CU tennis and rugby.",
+    summary: "A background graphic for Sko Buff Sports' live show recapping CU tennis' win at the ITA Mountain Regional Championship and previewing the Florida Gulf Coast University Invitational.",
     tools: ["Adobe InDesign", "Graphic design", "Broadcast graphics"],
     media: [
-      {
-        kind: "gallery",
-        items: [
-          { src: "assets/projects/sko-buff-live-show-graphics/tennis.jpg", caption: "CU tennis: last week's result and what's up next" },
-          { src: "assets/projects/sko-buff-live-show-graphics/rugby.jpg", caption: "CU rugby: a win over GCU and the matchup with CSU" },
-        ],
-      },
+      { kind: "image", src: "assets/projects/sko-buff-tennis-graphic/graphic.jpg", caption: "CU tennis: last week's result and what's up next" },
+    ],
+  },
+  {
+    id: "sko-buff-rugby-graphic",
+    title: "CU Rugby Live Show Graphic",
+    type: "social",
+    area: "Broadcast Graphics",
+    date: "Fall 2025",
+    club: "Sko Buff Sports",
+    role: "Designer",
+    thumb: "assets/projects/sko-buff-rugby-graphic/graphic.jpg",
+    credit: "",
+    summary: "A background graphic for Sko Buff Sports' live show recapping CU rugby's A-team win over GCU and previewing the A and B teams' matchup with CSU.",
+    tools: ["Adobe InDesign", "Graphic design", "Broadcast graphics"],
+    media: [
+      { kind: "image", src: "assets/projects/sko-buff-rugby-graphic/graphic.jpg", caption: "CU rugby: a win over GCU and the matchup with CSU" },
     ],
   },
 ];

@@ -102,7 +102,7 @@ function renderWork(filter = "all") {
     (hidden
       ? `<div class="see-all reveal">
            <p class="see-all-kicker">That's the highlight reel.</p>
-           <button class="btn" type="button" id="see-all">See all ${PROJECTS.length} pieces ↓</button>
+           <button class="btn" type="button" id="see-all">See the full lineup ↓</button>
            <p class="see-all-hint">Or browse by category at the top.</p>
          </div>`
       : "");
