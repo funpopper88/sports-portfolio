@@ -476,7 +476,7 @@ Fall can’t come soon enough in Boulder. #CoachPrime #CUBuffs #DeionSanders #Co
           {
             label: "Kickoff",
             text: "Enter Sandman time 🎶🔥 Lane, get LOUD #Hokies #GoHokies",
-            note: "Designed for just before kickoff, hyping up fans around the world. No photo needed; people know what it means. It paired with the way ESPN broadcast Enter Sandman, letting the crowd sing instead of playing the whole track.",
+            note: "Timed for right before kickoff, when Enter Sandman plays. No photo needed; every Hokies fan knows the moment. It mirrors ESPN’s broadcast, which let the crowd sing instead of playing the full track.",
           },
           {
             label: "Q1",
