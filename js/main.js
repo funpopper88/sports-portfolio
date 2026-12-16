@@ -42,13 +42,9 @@ function sortedProjects() {
 
 const isWriting = (p) => WRITING_TYPES.includes(p.type);
 
-// The class tab: every piece whose class is Athletic Media Relations.
-const AMR = "Athletic Media Relations";
-const isAMR = (p) => p.class === AMR;
-
 // Clubs/organizations a piece was made for, with a one-line description.
 const CLUBS = { "Sko Buff Sports": "CU Boulder's student-run sports media club" };
-const matchesFilter = (p, filter) => filter === "all" || (filter === "amr" ? isAMR(p) : p.type === filter);
+const matchesFilter = (p, filter) => filter === "all" || p.type === filter;
 
 // Rough reading time for writing pieces.
 function readMinutes(p) {
@@ -72,7 +68,7 @@ function spreadHTML(p, i, mini = false) {
        style="--d:${(i % 4) * 0.05}s" href="project.html?id=${encodeURIComponent(p.id)}">
       <div class="spread-panel">${panel}</div>
       <div class="spread-text">
-        <div class="spread-meta"><span class="cat">${esc(TYPE_LABELS[p.type] || p.type)}</span>${isAMR(p) ? `<span class="cat cat-amr">${AMR}</span>` : ""}${p.club ? `<span class="cat cat-club">${esc(p.club)}</span>` : ""}<span>${meta}</span></div>
+        <div class="spread-meta"><span class="cat">${esc(TYPE_LABELS[p.type] || p.type)}</span>${p.club ? `<span class="cat cat-club">${esc(p.club)}</span>` : ""}<span>${meta}</span></div>
         <h3>${esc(p.title)}</h3>
         ${quote}
         <p class="dek">${esc(p.summary)}</p>
@@ -118,12 +114,12 @@ function renderWork(filter = "all") {
 function renderFilters() {
   const bar = document.getElementById("filters");
   if (!bar) return;
-  const types = ["all", ...(PROJECTS.some(isAMR) ? ["amr"] : []), ...Object.keys(TYPE_LABELS).filter((t) => PROJECTS.some((p) => p.type === t))];
+  const types = ["all", ...Object.keys(TYPE_LABELS).filter((t) => PROJECTS.some((p) => p.type === t))];
   bar.innerHTML = types
     .map((t, i) => {
       const n = PROJECTS.filter((p) => matchesFilter(p, t)).length;
-      const label = t === "all" ? "All" : t === "amr" ? AMR : TYPE_LABELS[t];
-      const color = t === "all" ? "" : t === "amr" ? " filter-amr" : ` c-${TYPE_COLORS[t]}`;
+      const label = t === "all" ? "All" : TYPE_LABELS[t];
+      const color = t === "all" ? "" : ` c-${TYPE_COLORS[t]}`;
       return `<button class="filter${i === 0 ? " active" : ""}${color}" data-filter="${t}">${label}<sup>${n}</sup></button>`;
     })
     .join("");
@@ -165,38 +161,6 @@ function setupChrome() {
   document.querySelectorAll(".tags li").forEach((li) => li.classList.add(`c-${colorFor(li.textContent)}`));
 }
 
-// Welcome popup (note to Curtis): shows the first time someone opens the home page.
-// To see it again while testing, add ?welcome to the URL (e.g. localhost:8000/?welcome).
-// Delete the #welcome block in index.html to turn it off.
-function setupWelcome() {
-  const box = document.getElementById("welcome");
-  if (!box) return;
-  const KEY = "jh-welcome-seen";
-  let seen = false;
-  try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
-  const forced = new URLSearchParams(location.search).has("welcome");
-  if (seen && !forced) return;
-  try { localStorage.setItem(KEY, "1"); } catch (e) {}
-  // drop ?welcome from the address so Back/refresh doesn't bring it back
-  if (forced) history.replaceState(null, "", location.pathname + location.hash);
-
-  const close = () => {
-    box.classList.remove("open");
-    setTimeout(() => (box.hidden = true), 300);
-    document.removeEventListener("keydown", onKey);
-  };
-  const onKey = (e) => { if (e.key === "Escape") close(); };
-
-  box.querySelector("[data-close]").addEventListener("click", close);
-  document.addEventListener("keydown", onKey);
-
-  setTimeout(() => {
-    box.hidden = false;
-    requestAnimationFrame(() => box.classList.add("open"));
-    box.querySelector(".welcome-x")?.focus({ preventScroll: true });
-  }, 600);
-}
-
 // Skills / Software toggle in the About section.
 function setupSkillToggle() {
   const toggle = document.querySelector(".skill-toggle");
@@ -215,7 +179,6 @@ function setupSkillToggle() {
 document.addEventListener("DOMContentLoaded", () => {
   setupChrome();
   setupSkillToggle();
-  setupWelcome();
   renderFilters();
   renderWork();
   observeReveals();

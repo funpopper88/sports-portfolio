@@ -8,7 +8,7 @@
   id        unique, lowercase, dashes only (used in the page link: project.html?id=...)
   type      one of: "reporting" | "essay" | "analysis" | "pr" | "social" | "graphic" | "video" | "photo"
   area      what side of sports it shows, e.g. "PR" | "Social Media" | "Sports Writing" | "Business" | "Athlete"
-  class     optional course name (hidden if left out). "Athletic Media Relations" also puts it in that tab.
+  class     optional course name (hidden if left out).
   club      optional organization it was made for, e.g. "Sko Buff Sports" (adds a label and a note; describe it in CLUBS in js/main.js)
   featured  true = moves it to the top of the home page (the first one gets the biggest spread)
   thumb     image path for the tile, e.g. "assets/projects/my-image.jpg" (leave "" for a colored placeholder)
